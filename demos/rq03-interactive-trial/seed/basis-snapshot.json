@@ -1,0 +1,83 @@
+{
+  "business": {
+    "counts": {
+      "quotes": 0,
+      "sales_orders": 0
+    }
+  },
+  "candidate": {
+    "rowSha256": "d9cad626cdf5e9d5a02738321c0360182e69d224712043c2f5fdc5d92bb34e31",
+    "structuredFacts": {
+      "pendingChecks": [
+        {
+          "label": "盤配線",
+          "pending": true
+        },
+        {
+          "label": "機器容量",
+          "pending": true
+        },
+        {
+          "label": "配線距離・信号品質",
+          "pending": true
+        },
+        {
+          "label": "変換器適合",
+          "pending": true
+        },
+        {
+          "label": "正式価格",
+          "pending": true
+        },
+        {
+          "label": "出荷可否",
+          "pending": true
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "checkLabel": "盤配線",
+    "priorWaitRowSha256": "d70cbb449c1fd360db876d2b5308c36820bfda2e930025051403b9438105a64b",
+    "rowSha256": "b8bbb355171e3215ce17183617f9b698ac90d535baded5bd69a70e75e795e585"
+  },
+  "fixtureOrigin": "new_sanitized_fixed_synthetic_snapshot_not_prior_owner_run",
+  "latest": {
+    "candidateAdopted": false,
+    "candidateRowSha256": "d9cad626cdf5e9d5a02738321c0360182e69d224712043c2f5fdc5d92bb34e31",
+    "customerSent": false,
+    "decision": "business_hold",
+    "recordSha256": "7e5480a8e14ba0d8474ccca4390f8348ae8052c02bcfcfe2487dca83faa6001e"
+  },
+  "priorSecondDecision": {
+    "candidateCreated": false,
+    "customerSent": false,
+    "priorWaitRowSha256": "d70cbb449c1fd360db876d2b5308c36820bfda2e930025051403b9438105a64b",
+    "rowSha256": "d7d5dab35c01c09890e9f2f72efe0b00235ebd79a83e1cc953b32b1f2b1b5604",
+    "secondEvidenceRowSha256": "1e1085d708826920327ecb9bd327b1b675070b7d0652129f44936d4f45939bb8",
+    "structuredDecision": {
+      "action": "continue_wait_for_real_evidence"
+    }
+  },
+  "secondEvidence": {
+    "actorRole": "root_proxy_synthetic_technical",
+    "checkLabel": "配線距離・信号品質",
+    "evidenceVersion": "2-synthetic-signal-quality",
+    "firstEvidenceRowSha256": "b8bbb355171e3215ce17183617f9b698ac90d535baded5bd69a70e75e795e585",
+    "priorWaitRowSha256": "d70cbb449c1fd360db876d2b5308c36820bfda2e930025051403b9438105a64b",
+    "rowSha256": "1e1085d708826920327ecb9bd327b1b675070b7d0652129f44936d4f45939bb8"
+  },
+  "source": {
+    "observedHighV": 5.2,
+    "physicalFitApproved": false,
+    "physicalMeasurementVerified": false,
+    "syntheticTrialUpperToleranceV": 5.0
+  },
+  "sourceSha": "dfbb4dd37256a52d9a945239b955ffc848145a4a98c19c97f38b49cb6350bad7",
+  "wait": {
+    "rowSha256": "d70cbb449c1fd360db876d2b5308c36820bfda2e930025051403b9438105a64b",
+    "structuredDecision": {
+      "action": "wait_for_human_evidence"
+    }
+  }
+}

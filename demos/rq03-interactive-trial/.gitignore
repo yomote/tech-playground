@@ -1,0 +1,4 @@
+private/
+*.sqlite3*
+*.db*
+*.log
