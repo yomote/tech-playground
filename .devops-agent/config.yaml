@@ -22,7 +22,7 @@ testing:
   discovery:
     mode: automatic
   allowedCommands: [pnpm, node, python]
-  # Every change, including the first-commit baseline, runs this complete small suite.
+  # Shared changes run the registered suite in CI; hourly local work uses focused checks.
   # No name filters: new or renamed root tests cannot silently be omitted.
   commands:
     - id: root-build
@@ -67,5 +67,12 @@ testing:
       command: python -m unittest -v test_contract test_adapter test_codex_provider test_jev test_triage
       cwd: demos/decision-workbench
       description: Decision and triage validation, provider boundaries, batch/sequential execution and fixture references without model downloads
+      required: true
+      always: true
+    - id: rq03-interactive-recovery
+      type: regression
+      command: python -m unittest -v test_recovery
+      cwd: demos/rq03-interactive-trial
+      description: Isolated RQ-03 restart and saved-decision recovery boundaries
       required: true
       always: true

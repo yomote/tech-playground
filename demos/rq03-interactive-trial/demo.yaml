@@ -1,0 +1,16 @@
+id: rq03-interactive-trial
+title: 追加資料を受けた見積候補の採否判断
+status: exploring
+summary: 固定合成の見積依頼に三件目の確認を加え、Agentが旧判断と数値を調べて採用保留を返す隔離デモ。
+goal: 依頼、人の確認、複数の資料読取り、保存前の照合、返答と保存結果を一画面で追い、実担当判断が必要な境界を確かめる。
+questions:
+  - 良い追加資料があっても数値超過と未確認条件を見落とさず採用を保留できるか
+  - 固定/mockと局所実モデルの操作と保存行を区別できるか
+  - 保存前に誤った比較を拒否し、別のGETで保存結果を確認できるか
+tags: [agent, quote, human-in-the-loop, local-model, synthetic]
+stack: [python, sqlite, ollama]
+findings:
+  - 2026-12-01、Git固定版を展開して固定合成の空DBを作り、390px画面で局所実モデルの7 Tool読取り、数値誤比較の保存前拒否、採用保留の保存と別GET読戻しを確認した。実案件・実担当・本人限定Serveへの反映は未確認。
+references: []
+createdAt: 2026-12-01
+updatedAt: 2026-12-01
