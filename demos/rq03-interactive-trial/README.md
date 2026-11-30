@@ -39,7 +39,7 @@ python3 \
 
 `RQ03_INTERACTIVE_MODEL_URL` は `http://127.0.0.1:<port>` または `http://localhost:<port>` の origin だけを受け付けます。遠隔 URL、HTTPS、パス、認証情報は起動前に拒否します。局所実モデルを使わない起動では固定/mockで画面と保存の流れを確認できます。
 
-本人限定Tailnet候補の画面分類を試す場合は、同じ起動コマンドに `RQ03_INTERACTIVE_PRESENTATION=tailnet_candidate` を指定します。この設定は画面とAPIへ「Tailnet接続の候補」と表示するだけで、Serveへの公開や本人IDの確認を実行しません。指定しないと局所画面と表示します。未知の表示分類は起動前に拒否します。
+本人限定Tailnet候補の画面分類を試す場合は、同じ起動コマンドに `RQ03_INTERACTIVE_PRESENTATION=tailnet_candidate` を指定します。この設定は画面とAPIへ「Tailnet接続の候補」と表示するだけで、Serveへの公開や本人IDの確認を実行しません。実際にServeへ接続し、作業機のTailnet主体で実HTTPSの画面と保存状態を確認した入口だけ `RQ03_INTERACTIVE_PRESENTATION=tailnet_https_verified` を指定します。これは表示分類であり、指定するだけでは接続や本人認可の証拠にはなりません。本人端末の初見操作と別の実Tailnet利用者の拒否は別途確認します。指定しないと局所画面と表示します。未知の表示分類は起動前に拒否します。
 
 候補用ゲートは出力先の `owner_gate.py` に `--content-root <出力先> --backend-port <backend port> --port <gate port> --mount /trial-rq03-<候補名>` を指定して起動します。`--mount` は一つの厳密なパスだけを受け付け、既定値は旧入口 `/trial-rq03-interactive` です。実接続では `TP_TAILNET_ORIGIN` と `TP_TAILNET_ALLOWED_LOGINS`、Serveの転送先を別途設定し、実HTTPSの認証・空DB・390px画面を確認します。ゲートの接続確認前に配備済みとは表示しません。既存ownerのコピーやDBは、このソースの変更では更新されません。
 
