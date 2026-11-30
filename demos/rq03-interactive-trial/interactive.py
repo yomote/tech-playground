@@ -60,6 +60,12 @@ PRESENTATIONS = {
         "nextGate": "本人端末で固定依頼→人役→Agent再判断→保存読戻しを初見で確かめる。実案件化には原資料・実測・適合判断が必要です。",
         "notice": "この画面は独立した固定合成候補DBを操作します。Tailnet Serveへの接続と本人IDは実HTTPSで別途確認します。実資料・実担当判断・Azure業務配備ではありません。",
     },
+    "tailnet_https_verified": {
+        "eyebrow": "RQ-03 · 本人用Tailnet入口（実HTTPS確認済み）",
+        "service": "独立した固定合成DBと局所ゲートをTailnet Serveに接続。作業機のTailnet主体で実HTTPSを確認済み。Azure未配備",
+        "nextGate": "本人端末で固定依頼→人役→Agent再判断→保存読戻しを初見で確かめる。実案件化には原資料・実測・適合判断が必要です。",
+        "notice": "作業機からの実HTTPS接続を確認済みです。本人端末の初見操作と別の実Tailnet利用者の拒否は未確認。固定合成データと合成人役を使い、実資料・実担当判断・Azure業務配備ではありません。",
+    },
 }
 
 
@@ -531,9 +537,10 @@ def main() -> None:
     server.daemon_threads = True
     print(canonical({"status": "listening", "host": "127.0.0.1",
                      "port": server.server_address[1],
-                     "classification": ("isolated_tailnet_candidate_backend_not_azure"
-                                        if os.environ.get("RQ03_INTERACTIVE_PRESENTATION") == "tailnet_candidate"
-                                        else "isolated_local_interactive_not_deployed"),
+                     "classification": ({"tailnet_candidate": "isolated_tailnet_candidate_backend_not_azure",
+                                         "tailnet_https_verified": "isolated_tailnet_https_checked_not_azure"}
+                                        .get(os.environ.get("RQ03_INTERACTIVE_PRESENTATION"),
+                                             "isolated_local_interactive_not_deployed")),
                      "realModelEnabled": os.environ.get("RQ03_INTERACTIVE_ENABLE_REAL_MODEL") == "1"}),
           flush=True)
     server.serve_forever()
